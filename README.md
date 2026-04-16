@@ -47,4 +47,6 @@ This figure contains three side-by-side plots:
 
 ## AI tools used and disclosure
 
-This section intentionally contains placeholder text. Replace this paragraph with your own disclosure of any AI tools you used, what they were used for, and how you verified or edited the generated content before submission.
+Copilot AI was used to generate code for creating various sensor plots based on a given intent comment and prompt. After AI generated
+the code, I looked over it, made sure I understood each component (if I did not understand, I would also ask Copilot to explain the
+given code), checked for any errors, and added it to my script.
