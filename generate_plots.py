@@ -45,3 +45,38 @@ def generate_data(seed):
     timestamps = rng.uniform(low=0, high=10, size=200)
 
     return sensor_a, sensor_b, timestamps
+
+
+# Create plot_scatter(sensor_a, sensor_b, timestamps, ax) that draws
+# the scatter plot from the notebook onto the given Axes object.
+# NumPy-style docstring. Modifies ax in place, returns None.
+
+
+def plot_scatter(sensor_a, sensor_b, timestamps, ax):
+    """Plot sensor readings against timestamps on an Axes object.
+
+    Parameters
+    ----------
+    sensor_a : ndarray
+        Temperature readings from Sensor A.
+    sensor_b : ndarray
+        Temperature readings from Sensor B.
+    timestamps : ndarray
+        Time values in seconds corresponding to each sensor reading.
+    ax : matplotlib.axes.Axes
+        Axes object to modify in place.
+
+    Returns
+    -------
+    None
+        This function modifies ``ax`` in place and returns nothing.
+    """
+    ax.scatter(timestamps, sensor_a, color="blue", alpha=0.6, label="Sensor A", s=50)
+    ax.scatter(timestamps, sensor_b, color="orange", alpha=0.6, label="Sensor B", s=50)
+    ax.set_xlabel("Time (s)")
+    ax.set_ylabel("Temperature (°C)")
+    ax.set_title("Temperature Sensor Readings Over Time")
+    ax.legend()
+    ax.grid(True, alpha=0.3)
+
+
