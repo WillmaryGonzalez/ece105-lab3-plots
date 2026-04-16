@@ -79,4 +79,82 @@ def plot_scatter(sensor_a, sensor_b, timestamps, ax):
     ax.legend()
     ax.grid(True, alpha=0.3)
 
+# Create plot_histogram(sensor_a, sensor_b, ax) that draws the histogram
+# from the notebook onto the given Axes object. NumPy-style docstring.
+
+
+def plot_histogram(sensor_a, sensor_b, ax):
+    """Plot overlapping histograms for the two sensor datasets.
+
+    Parameters
+    ----------
+    sensor_a : ndarray
+        Temperature readings from Sensor A.
+    sensor_b : ndarray
+        Temperature readings from Sensor B.
+    ax : matplotlib.axes.Axes
+        Axes object to modify in place.
+
+    Returns
+    -------
+    None
+        This function modifies ``ax`` in place and returns nothing.
+    """
+    ax.hist(sensor_a, bins=30, alpha=0.5, label="Sensor A", color="blue")
+    ax.hist(sensor_b, bins=30, alpha=0.5, label="Sensor B", color="orange")
+    ax.axvline(
+        sensor_a.mean(),
+        color="blue",
+        linestyle="--",
+        linewidth=2,
+        label=f"Sensor A Mean: {sensor_a.mean():.2f}°C",
+    )
+    ax.axvline(
+        sensor_b.mean(),
+        color="orange",
+        linestyle="--",
+        linewidth=2,
+        label=f"Sensor B Mean: {sensor_b.mean():.2f}°C",
+    )
+    ax.set_xlabel("Temperature (°C)")
+    ax.set_ylabel("Frequency")
+    ax.set_title("Temperature Distribution: Sensor A vs Sensor B")
+    ax.legend()
+    ax.grid(True, alpha=0.3)
+
+
+# Create plot_boxplot(sensor_a, sensor_b, ax) that draws the box plot from
+# the notebook onto the given Axes object. NumPy-style docstring.
+
+
+def plot_boxplot(sensor_a, sensor_b, ax):
+    """Plot side-by-side box plots for the two sensor datasets.
+
+    Parameters
+    ----------
+    sensor_a : ndarray
+        Temperature readings from Sensor A.
+    sensor_b : ndarray
+        Temperature readings from Sensor B.
+    ax : matplotlib.axes.Axes
+        Axes object to modify in place.
+
+    Returns
+    -------
+    None
+        This function modifies ``ax`` in place and returns nothing.
+    """
+    ax.boxplot([sensor_a, sensor_b], labels=["Sensor A", "Sensor B"])
+    overall_mean = np.mean(np.concatenate([sensor_a, sensor_b]))
+    ax.axhline(
+        overall_mean,
+        color="red",
+        linestyle="--",
+        linewidth=2,
+        label=f"Combined Mean: {overall_mean:.2f}°C",
+    )
+    ax.set_ylabel("Temperature (deg C)")
+    ax.set_title("Temperature Distribution: Sensor A vs Sensor B")
+    ax.legend()
+    ax.grid(True, alpha=0.3, axis="y")
 
