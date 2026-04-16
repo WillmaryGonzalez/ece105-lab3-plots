@@ -159,13 +159,13 @@ def plot_boxplot(sensor_a, sensor_b, ax):
     ax.legend()
     ax.grid(True, alpha=0.3, axis="y")
 
-# Create main() that generates data, creates a 1x3 subplot figure,
-# calls each plot function, adjusts layout, and saves as sensor_analysis.png
-# at 150 DPI with tight bounding box.
+# Create main() that generates data, creates a 2x2 subplot figure,
+# calls each plot function, uses the fourth panel for summary statistics,
+# adjusts layout, and saves as sensor_analysis.png at 150 DPI.
 
 
 def main():
-    """Generate the sensor analysis figure and save it to disk.
+    """Generate a 2x2 sensor analysis figure and save it to disk.
 
     Returns
     -------
@@ -176,11 +176,30 @@ def main():
     seed = 4370
     sensor_a, sensor_b, timestamps = generate_data(seed)
 
-    figure, axes = plt.subplots(1, 3, figsize=(18, 5))
+    figure, axes = plt.subplots(2, 2, figsize=(14, 10))
 
-    plot_scatter(sensor_a, sensor_b, timestamps, axes[0])
-    plot_histogram(sensor_a, sensor_b, axes[1])
-    plot_boxplot(sensor_a, sensor_b, axes[2])
+    plot_scatter(sensor_a, sensor_b, timestamps, axes[0, 0])
+    plot_histogram(sensor_a, sensor_b, axes[0, 1])
+    plot_boxplot(sensor_a, sensor_b, axes[1, 0])
+
+    summary_ax = axes[1, 1]
+    summary_ax.axis("off")
+    summary_text = (
+        "Summary Statistics\n\n"
+        f"Sensor A Mean: {sensor_a.mean():.2f} °C\n"
+        f"Sensor A Std:  {sensor_a.std():.2f} °C\n\n"
+        f"Sensor B Mean: {sensor_b.mean():.2f} °C\n"
+        f"Sensor B Std:  {sensor_b.std():.2f} °C\n\n"
+        f"Combined Mean: {np.mean(np.concatenate([sensor_a, sensor_b])):.2f} °C"
+    )
+    summary_ax.text(
+        0.05,
+        0.95,
+        summary_text,
+        transform=summary_ax.transAxes,
+        va="top",
+        fontsize=11,
+    )
 
     figure.tight_layout()
     figure.savefig("sensor_analysis.png", dpi=150, bbox_inches="tight")
@@ -189,4 +208,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+
 
