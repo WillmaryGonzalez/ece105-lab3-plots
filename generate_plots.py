@@ -13,6 +13,7 @@ Usage
 # Use NumPy-style docstring with Parameters and Returns sections.
 
 import numpy as np
+import matplotlib.pyplot as plt
 
 
 def generate_data(seed):
@@ -157,4 +158,35 @@ def plot_boxplot(sensor_a, sensor_b, ax):
     ax.set_title("Temperature Distribution: Sensor A vs Sensor B")
     ax.legend()
     ax.grid(True, alpha=0.3, axis="y")
+
+# Create main() that generates data, creates a 1x3 subplot figure,
+# calls each plot function, adjusts layout, and saves as sensor_analysis.png
+# at 150 DPI with tight bounding box.
+
+
+def main():
+    """Generate the sensor analysis figure and save it to disk.
+
+    Returns
+    -------
+    None
+        This function generates the plots, saves the figure, and does not
+        return a value.
+    """
+    seed = 4370
+    sensor_a, sensor_b, timestamps = generate_data(seed)
+
+    figure, axes = plt.subplots(1, 3, figsize=(18, 5))
+
+    plot_scatter(sensor_a, sensor_b, timestamps, axes[0])
+    plot_histogram(sensor_a, sensor_b, axes[1])
+    plot_boxplot(sensor_a, sensor_b, axes[2])
+
+    figure.tight_layout()
+    figure.savefig("sensor_analysis.png", dpi=150, bbox_inches="tight")
+    plt.close(figure)
+
+
+if __name__ == '__main__':
+    main()
 
